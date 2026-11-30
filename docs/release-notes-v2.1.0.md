@@ -25,3 +25,4 @@ Chỉ cần tải **một file `.exe`**. Không cài đặt, không giải nén 
 
 - Bản này thay thế hoàn toàn bản ZIP/portable cũ. Nếu từng dùng bản cũ, có thể xóa thư mục cũ.
 - Muốn gỡ: xóa file exe và thư mục `%LOCALAPPDATA%\Kull Aegisub Renderer`.
+- **Icon ứng dụng** lấy từ anime 「きみが死ぬまで恋をしたい」 — *Kimi ga Shinu made Koi wo Shitai* ([kimishinu-anime.com](https://kimishinu-anime.com/)); bản quyền hình ảnh thuộc về tác giả/nhà sản xuất, không thuộc giấy phép MIT của mã nguồn.

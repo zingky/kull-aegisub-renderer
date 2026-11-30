@@ -160,6 +160,13 @@ bin/            ffmpeg · ffprobe · AviSynth.dll · VSFilter*.dll · avsplugins
 
 ---
 
+## 🎨 Credits
+
+- **App icon** is from the anime **「きみが死ぬまで恋をしたい」** — *Kimi ga Shinu made Koi wo Shitai* ([kimishinu-anime.com](https://kimishinu-anime.com/)). All rights to the artwork belong to its author, producers and rights holders; the icon is used only to identify this non-commercial app and is **not** covered by the source code's MIT license.
+- **FFmpeg · AviSynth+ · VSFilterMod · xy-VSFilter · libass** — copyright of their respective open-source projects (see the toolkit table above).
+
+---
+
 ## 📄 License
 
-MIT — see `package.json`.
+Source code is released under **MIT** — see `package.json`. The anime artwork/icon above is **not** covered by that license.
