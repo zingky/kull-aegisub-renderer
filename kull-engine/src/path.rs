@@ -1,12 +1,36 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-/// Thoát đường dẫn Windows cho FFmpeg:
-///   - \\ -> /
-///   - :  -> \:  (quan trọng với ổ đĩa C:\...)
-///   - '  -> \'
+/// Thoát đường dẫn Windows để nhúng vào filtergraph FFmpeg.
+///
+/// FFmpeg giải mã filtergraph **2 tầng**: tầng option value (special: `\` `'` `:`)
+/// rồi tầng cả filtergraph (special: `\` `'` `[` `]` `,` `;`). Vì vậy phải escape
+/// 2 lần và **không** bao bằng nháy đơn: trong `'...'` thì `\` không có tác dụng
+/// escape, nên `subtitles='.../Wasn\'t...'` sẽ bị cắt chuỗi tại dấu `'` (lỗi cũ).
+///
+/// Kết quả dùng trực tiếp: `subtitles={escape_filter_path(path)}`.
 pub fn escape_filter_path(p: &str) -> String {
-    p.replace('\\', "/").replace(':', "\\:").replace('\'', "\\'")
+    // Tầng 1 — option value: đổi \ thành /, escape ':' và '\''
+    let mut l1 = String::with_capacity(p.len() + 8);
+    for ch in p.chars() {
+        match ch {
+            '\\' => l1.push('/'),
+            ':' | '\'' => {
+                l1.push('\\');
+                l1.push(ch);
+            }
+            _ => l1.push(ch),
+        }
+    }
+    // Tầng 2 — toàn filtergraph: escape \ ' [ ] , ;
+    let mut out = String::with_capacity(l1.len() + 8);
+    for ch in l1.chars() {
+        if matches!(ch, '\\' | '\'' | '[' | ']' | ',' | ';') {
+            out.push('\\');
+        }
+        out.push(ch);
+    }
+    out
 }
 
 /// Thư mục dữ liệu do app tự giải nén khi chạy 1 file exe duy nhất:
@@ -111,4 +135,26 @@ pub fn remove_file_ignore(path: &Path) {
 /// Xóa thư mục đệ qui, bỏ qua lỗi.
 pub fn remove_dir_all_ignore(path: &Path) {
     let _ = fs::remove_dir_all(path);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::escape_filter_path;
+
+    #[test]
+    fn escapes_two_levels_for_filtergraph() {
+        // ':' 'escape 2 tầng, "'" và "[]" "," ";" cũng phải escape
+        assert_eq!(
+            escape_filter_path(r"C:\a\Wasn't [x], y;z.ass"),
+            r"C\\:/a/Wasn\\\'t \[x\]\, y\;z.ass"
+        );
+    }
+
+    #[test]
+    fn plain_path_only_escapes_drive_colon() {
+        assert_eq!(
+            escape_filter_path(r"D:\videos\sub.ass"),
+            r"D\\:/videos/sub.ass"
+        );
+    }
 }

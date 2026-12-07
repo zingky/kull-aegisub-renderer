@@ -1,7 +1,7 @@
 {
   "name": "kull-aegisub-renderer",
   "productName": "Kull Aegisub Renderer",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Desktop app that hardsubs ASS/SRT subtitles into video (Vietsub) with FFmpeg + VSFilter — Tauri + Rust + React + TailwindCSS",
   "author": "Kull Aegisub",
   "license": "MIT",

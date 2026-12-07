@@ -17,7 +17,7 @@ Desktop app that **burns (hardsubs) ASS/SRT subtitles into video** — **Tauri +
 
 [Latest release](https://github.com/zingky/kull-aegisub-renderer/releases/latest) — download **one `.exe`**, no installer, no manual unzipping.
 
-**[⬇️ Download KullAegisubRenderer-2.1.0.exe](https://github.com/zingky/kull-aegisub-renderer/releases/download/v2.1.0/KullAegisubRenderer-2.1.0.exe)** (~98 MB)
+**[⬇️ Download KullAegisubRenderer-2.1.1.exe](https://github.com/zingky/kull-aegisub-renderer/releases/download/v2.1.1/KullAegisubRenderer-2.1.1.exe)** (~98 MB)
 
 1. Double-click the downloaded file. On first launch SmartScreen may warn (unsigned app) → **More info → Run anyway**.
 2. **On first launch** the app extracts ffmpeg/ffprobe/AviSynth/VSFilter into `%LOCALAPPDATA%\Kull Aegisub Renderer` (~208 MB, a few seconds). Later launches are near-instant.
@@ -28,6 +28,11 @@ Desktop app that **burns (hardsubs) ASS/SRT subtitles into video** — **Tauri +
 > 💡 Requires **Windows 10/11 64-bit** and **WebView2** (built into Windows 11; usually present on Windows 10 via Microsoft Edge).
 
 ---
+
+## ✨ What's new in 2.1.1
+
+- **Fixed "the video plays but rendering fails"** when the path contains an apostrophe `'` (e.g. `The Guy She Was Interested In Wasn't a Guy at All`): the `subtitles=...` filter used to be truncated at `'`, so FFmpeg reported `Unable to open …ass` even though the file existed. Paths are now escaped correctly for **both** FFmpeg filtergraph levels, which also covers names with `[ ] , ;`.
+- Applies to the **main render**, **intro/outro merging** and **preview frames**.
 
 ## ✨ What's new in 2.1.0
 

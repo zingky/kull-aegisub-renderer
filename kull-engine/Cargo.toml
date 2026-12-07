@@ -1,7 +1,7 @@
 [package]
 name = "kull-engine"
 description = "Core render engine for Kull Aegisub Renderer (ported to Rust): ffprobe, FFmpeg command builder, VSFilter/AviSynth + libass subtitle plan, progress parsing, encoder GPU probing, trim clip."
-version = "2.1.0"
+version = "2.1.1"
 edition = "2021"
 authors = ["Kull Aegisub"]
 

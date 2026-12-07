@@ -625,7 +625,7 @@ pub async fn render_preview_frame(
     ];
     if let Some(sub) = subtitle.filter(|s| !s.is_empty()) {
         args.push("-vf".into());
-        args.push(format!("subtitles='{}'", escape_filter_path(sub)));
+        args.push(format!("subtitles={}", escape_filter_path(sub)));
     }
     args.push("-y".into());
     args.push(out.to_string_lossy().to_string());

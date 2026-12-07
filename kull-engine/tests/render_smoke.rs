@@ -384,4 +384,36 @@ fn subtitle_info_parses_ass() {    let dir = tmp_dir("subinfo");
     assert!(info.size_bytes > 0);
 }
 
+/// Hồi quy: đường dẫn chứa `'` (vd. "Wasn't a Guy"), `[`, `]`, `,` từng làm filter
+/// `subtitles=...` bị cắt chuỗi → ffmpeg báo "Unable to open ..." dù video xem được.
+#[tokio::test]
+async fn render_with_special_chars_in_path() {
+    let bin = Binaries::check(&repo_bin_dir());
+    let Some(ffmpeg) = bin.ffmpeg.clone() else {
+        eprintln!("SKIP: thiếu bin/ffmpeg.exe");
+        return;
+    };
+    let ffmpeg = ffmpeg.to_string_lossy().to_string();
+
+    let root = tmp_dir("specialpath");
+    let dir = root.join("Wasn't a Guy ov, [Full Ver.]");
+    std::fs::create_dir_all(&dir).expect("tạo thư mục đặc biệt");
+    let video = dir.join("TV anime, [PV] - 2027.01.08 ON AIR.mp4");
+    let sub = dir.join("The Guy She Was Interested In Wasn't a Guy at All.ass");
+    std::fs::write(&sub, ASS).unwrap();
+    make_test_video(&ffmpeg, &video, 2, "320x240");
+
+    let engine = std::sync::Arc::new(RenderEngine::new(bin.clone(), Dictionary::new()));
+    let mut opts = base_options(&video, &sub, &dir, SubtitleEngine::Libass, "the guys_exported");
+    opts.fade.enabled = false;
+
+    let (res, count, last_pct, _mid) = run_and_collect(engine, opts).await;
+    res.expect("render với đường dẫn chứa ' [ ] , thất bại");
+
+    let out = dir.join("the guys_exported.mp4");
+    assert!(out.exists(), "không có file xuất: {:?}", out);
+    assert!(std::fs::metadata(&out).map(|m| m.len() > 1024).unwrap_or(false));
+    println!("special path: {} event tiến độ, pct cuối {:.1}", count, last_pct);
+}
+
 

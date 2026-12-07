@@ -17,7 +17,7 @@ App desktop **ghép cứng phụ đề ASS/SRT vào video (Hardsub)** — **Taur
 
 [Bản mới nhất](https://github.com/zingky/kull-aegisub-renderer/releases/latest) — chỉ cần tải **một file `.exe`**, không cần cài đặt, không cần giải nén thủ công.
 
-**[⬇️ Tải KullAegisubRenderer-2.1.0.exe](https://github.com/zingky/kull-aegisub-renderer/releases/download/v2.1.0/KullAegisubRenderer-2.1.0.exe)** (~98 MB)
+**[⬇️ Tải KullAegisubRenderer-2.1.1.exe](https://github.com/zingky/kull-aegisub-renderer/releases/download/v2.1.1/KullAegisubRenderer-2.1.1.exe)** (~98 MB)
 
 1. Double-click file vừa tải. Lần đầu SmartScreen có thể cảnh báo (app chưa ký số) → **More info → Run anyway**.
 2. **Lần đầu mở**, app tự giải nén ffmpeg/ffprobe/AviSynth/VSFilter vào `%LOCALAPPDATA%\Kull Aegisub Renderer` (khoảng 208 MB, mất vài giây). Các lần sau mở gần như tức thì.
@@ -28,6 +28,11 @@ App desktop **ghép cứng phụ đề ASS/SRT vào video (Hardsub)** — **Taur
 > 💡 Cần **Windows 10/11 64-bit** và **WebView2** (Windows 11 có sẵn; Windows 10 thường có sẵn theo Microsoft Edge).
 
 ---
+
+## ✨ Có gì mới ở 2.1.1
+
+- **Hết lỗi “video xem được nhưng không render được”** khi đường dẫn chứa dấu nháy đơn `'` (vd. `The Guy She Was Interested In Wasn't a Guy at All`): filter `subtitles=...` trước đây bị cắt chuỗi tại `'` nên FFmpeg báo `Unable to open …ass` dù file vẫn tồn tại. Nay đường dẫn được escape đúng **2 tầng** của filtergraph FFmpeg, nên cũng xử lý luôn tên có `[ ] , ;`.
+- Áp dụng cho **render chính**, **ghép intro/outro** và **render preview frame**.
 
 ## ✨ Có gì mới ở 2.1.0
 

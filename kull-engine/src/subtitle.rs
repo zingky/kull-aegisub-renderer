@@ -129,7 +129,7 @@ pub async fn build_subtitle_plan(
         let ffmpeg = match binaries.ffmpeg_path() {
             Some(p) => p,
             None => return Ok(SubtitlePlan {
-                plan_type: SubtitlePlanType::Libass { filter: format!("subtitles='{}'", escape_filter_path(subtitle.unwrap_or(""))) },
+                plan_type: SubtitlePlanType::Libass { filter: format!("subtitles={}", escape_filter_path(subtitle.unwrap_or(""))) },
                 note: None,
                 warning: Some(t("eng.warn_no_avisynth", &[])),
             }),
@@ -162,7 +162,7 @@ pub async fn build_subtitle_plan(
             }
         }
         return Ok(SubtitlePlan {
-            plan_type: SubtitlePlanType::Libass { filter: format!("subtitles='{}'", escape_filter_path(subtitle.unwrap_or(""))) },
+            plan_type: SubtitlePlanType::Libass { filter: format!("subtitles={}", escape_filter_path(subtitle.unwrap_or(""))) },
             note: None,
             warning: Some(t("eng.warn_no_plugin", &[])),
         });
@@ -171,7 +171,7 @@ pub async fn build_subtitle_plan(
     // libass: filter subtitles nội bộ, path đã escape chuẩn Windows.
     let sub = subtitle.unwrap_or("");
     Ok(SubtitlePlan {
-        plan_type: SubtitlePlanType::Libass { filter: format!("subtitles='{}'", escape_filter_path(sub)) },
+        plan_type: SubtitlePlanType::Libass { filter: format!("subtitles={}", escape_filter_path(sub)) },
         note: None,
         warning: None,
     })
