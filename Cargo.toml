@@ -1,7 +1,7 @@
 [workspace]
 resolver = "2"
 members = ["kull-engine", "kull-app"]
-exclude = ["node_modules", "dist", "release", "bin", "build", "scripts", "electron", "src", "public"]
+exclude = ["node_modules", "dist", "release", "bin", "build", "scripts", "src", "public"]
 
 [profile.release]
 opt-level = 3

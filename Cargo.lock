@@ -1781,7 +1781,7 @@ dependencies = [
 
 [[package]]
 name = "kull-app"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "kull-engine",
  "serde",
@@ -1793,7 +1793,7 @@ dependencies = [
 
 [[package]]
 name = "kull-engine"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "serde",
  "serde_json",
