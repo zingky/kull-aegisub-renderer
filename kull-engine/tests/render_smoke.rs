@@ -414,6 +414,21 @@ async fn render_with_special_chars_in_path() {
     assert!(out.exists(), "không có file xuất: {:?}", out);
     assert!(std::fs::metadata(&out).map(|m| m.len() > 1024).unwrap_or(false));
     println!("special path: {} event tiến độ, pct cuối {:.1}", count, last_pct);
+
+    // Lần 2: ghép intro/outro (filter_complex) — cùng đường dẫn đặc biệt
+    let intro = dir.join("intro, [opening].mp4");
+    let outro = dir.join("outro's end.mp4");
+    make_test_video(&ffmpeg, &intro, 1, "320x240");
+    make_test_video(&ffmpeg, &outro, 1, "320x240");
+    let engine2 = std::sync::Arc::new(RenderEngine::new(bin.clone(), Dictionary::new()));
+    let mut opts2 = base_options(&video, &sub, &dir, SubtitleEngine::Libass, "merged_exported");
+    opts2.merge_enabled = true;
+    opts2.intro = Some(intro.to_string_lossy().to_string());
+    opts2.outro = Some(outro.to_string_lossy().to_string());
+    opts2.fade.enabled = false;
+    let (res2, _, _, _) = run_and_collect(engine2, opts2).await;
+    res2.expect("ghép intro/outro với đường dẫn đặc biệt thất bại");
+    assert!(dir.join("merged_exported.mp4").exists(), "không có file ghép");
 }
 
 
